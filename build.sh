@@ -12,7 +12,7 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-PHALCON_VERSION_DEFAULT="5.23.0"
+PHALCON_VERSION_DEFAULT="5.24.1"
 REGISTRY_DOCKERHUB="nimdasx/nginx-php8-phalcon5"
 REGISTRY_GHCR="ghcr.io/nimdasx/nginx-php8-phalcon5"
 
@@ -21,8 +21,8 @@ print_usage() {
     echo "  $0 [versi] [opsi]"
     echo ""
     echo -e "${BLUE}Pilihan Versi:${NC}"
-    echo "  8.5               Build image PHP 8.5 (Phalcon default: 5.23.0)"
-    echo "  8.3               Build image PHP 8.3 (Phalcon default: 5.23.0)"
+    echo "  8.5               Build image PHP 8.5 (Phalcon default: 5.24.1)"
+    echo "  8.3               Build image PHP 8.3 (Phalcon default: 5.24.1)"
     echo "  8.3-phalcon5.8    Build image PHP 8.3 dengan Phalcon 5.8.0"
     echo "  8.1-phalcon5.1    Build image PHP 8.1 dengan Phalcon 5.1.4 (Patched CVE-2026-109618/19)"
     echo "  all               Build semua varian (8.5, 8.3, 8.3-phalcon5.8, 8.1-phalcon5.1)"
@@ -38,7 +38,7 @@ print_usage() {
     echo "  $0 8.3-phalcon5.8          # Build lokal PHP 8.3 dengan Phalcon 5.8.0"
     echo "  $0 8.1-phalcon5.1          # Build lokal PHP 8.1 patched dengan Phalcon 5.1.4"
     echo "  $0 all --push              # Build multi-platform dan push semua versi"
-    echo "  PHALCON_VERSION=5.23.0 $0 all"
+    echo "  PHALCON_VERSION=5.24.1 $0 all"
 }
 
 # Parsing argumen

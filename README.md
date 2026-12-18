@@ -1,20 +1,20 @@
 # docker nginx php-8 phalcon-5
 
-Docker image Nginx + PHP 8 multi-version (PHP 8.5, PHP 8.3 & PHP 8.1) dengan Phalcon (5.23, 5.8 & 5.1), IonCube, SQL Server (sqlsrv, pdo_sqlsrv), Node.js, dan NPM berbasis `webdevops/php-nginx`.
+Docker image Nginx + PHP 8 multi-version (PHP 8.5, PHP 8.3 & PHP 8.1) dengan Phalcon (5.24, 5.8 & 5.1), IonCube, SQL Server (sqlsrv, pdo_sqlsrv), Node.js, dan NPM berbasis `webdevops/php-nginx`.
 
 ## Tag Image
 
 | Versi PHP | Versi Phalcon | Tag Docker Hub | Tag GHCR | Keterangan |
 | :--- | :--- | :--- | :--- | :--- |
-| **8.5** | `5.23.0` | `nimdasx/nginx-php8-phalcon5:8.5`, `latest` | `ghcr.io/nimdasx/nginx-php8-phalcon5:8.5`, `latest` | Default / Latest |
-| **8.3** | `5.23.0` | `nimdasx/nginx-php8-phalcon5:8.3` | `ghcr.io/nimdasx/nginx-php8-phalcon5:8.3` | Stable PHP 8.3 + Phalcon 5.23 |
+| **8.5** | `5.24.1` | `nimdasx/nginx-php8-phalcon5:8.5`, `latest` | `ghcr.io/nimdasx/nginx-php8-phalcon5:8.5`, `latest` | Default / Latest |
+| **8.3** | `5.24.1` | `nimdasx/nginx-php8-phalcon5:8.3` | `ghcr.io/nimdasx/nginx-php8-phalcon5:8.3` | Stable PHP 8.3 + Phalcon 5.24 |
 | **8.3** | `5.8.0`  | `nimdasx/nginx-php8-phalcon5:8.3-phalcon5.8` | `ghcr.io/nimdasx/nginx-php8-phalcon5:8.3-phalcon5.8` | Stable PHP 8.3 + Phalcon 5.8 |
 | **8.1** | `5.1.4`  | `nimdasx/nginx-php8-phalcon5:8.1-phalcon5.1` | `ghcr.io/nimdasx/nginx-php8-phalcon5:8.1-phalcon5.1` | Hard-Patched (CVE-2026-109618 & 109619) |
 
 ---
 
 ## Catatan
-- Phalcon 5.23 kompatibel dengan PHP 8.3 dan PHP 8.5.
+- Phalcon 5.24 kompatibel dengan PHP 8.3 dan PHP 8.5.
 - Phalcon 5.8 kompatibel dengan PHP 8.3.
 - Phalcon 5.1 kompatibel dengan PHP 8.1.
 - Varian PHP 8.1 menggunakan patch core Zend Engine resmi (`patches/php-8.1-cve-2026-109618-109619.patch`) untuk menutup celah kritis RCE "PHP2Shell" (CVE-2026-109618 & CVE-2026-109619).
@@ -42,8 +42,8 @@ Tersedia script `build.sh` untuk mempermudah proses build:
 ./build.sh --help
 
 # Build lokal (load ke docker images lokal)
-./build.sh 8.5                 # Hanya build PHP 8.5 (Phalcon 5.23.0)
-./build.sh 8.3                 # Hanya build PHP 8.3 (Phalcon 5.23.0)
+./build.sh 8.5                 # Hanya build PHP 8.5 (Phalcon 5.24.1)
+./build.sh 8.3                 # Hanya build PHP 8.3 (Phalcon 5.24.1)
 ./build.sh 8.3-phalcon5.8      # Hanya build PHP 8.3 (Phalcon 5.8.0)
 ./build.sh 8.1-phalcon5.1      # Hanya build PHP 8.1 (Phalcon 5.1.4) + Patch CVE
 ./build.sh all                 # Build semua varian
@@ -63,7 +63,7 @@ Tersedia script `build.sh` untuk mempermudah proses build:
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
   --build-arg PHP_VERSION=8.5 \
-  --build-arg PHALCON_VERSION=5.23.0 \
+  --build-arg PHALCON_VERSION=5.24.1 \
   -t ghcr.io/nimdasx/nginx-php8-phalcon5:8.5 \
   -t ghcr.io/nimdasx/nginx-php8-phalcon5:latest \
   -t nimdasx/nginx-php8-phalcon5:8.5 \
@@ -71,12 +71,12 @@ docker buildx build \
   --push .
 ```
 
-#### PHP 8.3 (Phalcon 5.23.0)
+#### PHP 8.3 (Phalcon 5.24.1)
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
   --build-arg PHP_VERSION=8.3 \
-  --build-arg PHALCON_VERSION=5.23.0 \
+  --build-arg PHALCON_VERSION=5.24.1 \
   -t ghcr.io/nimdasx/nginx-php8-phalcon5:8.3 \
   -t nimdasx/nginx-php8-phalcon5:8.3 \
   --push .
